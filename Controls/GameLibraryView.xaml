@@ -1,0 +1,110 @@
+<UserControl x:Class="GamePadControllerPro.Controls.GameLibraryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    
+    <UserControl.Resources>
+        <!-- Style pour les cartes de jeux -->
+        <Style x:Key="GameCard" TargetType="Border">
+            <Setter Property="Background" Value="#1a1a2e"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderBrush" Value="#00d9ff"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="#00ffaa"/>
+                    <Setter Property="Background" Value="#252540"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header avec configuration -->
+        <Border Grid.Row="0" Background="#1a1a2e" CornerRadius="8" Padding="15" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="📚 BIBLIOTHÈQUE DE JEUX" FontSize="18" FontWeight="Bold" Foreground="#00d9ff" Margin="0,0,0,15"/>
+                
+                <!-- Sélection du dossier racine -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Text="📂 Dossier Games:" VerticalAlignment="Center" Foreground="White" Margin="0,0,10,0"/>
+                    <TextBox x:Name="RootFolderTextBox" 
+                             Grid.Column="1" 
+                             Background="#0a0a14" 
+                             Foreground="White" 
+                             BorderBrush="#00d9ff"
+                             Padding="8"
+                             VerticalAlignment="Center"
+                             IsReadOnly="True"/>
+                    <Button x:Name="BrowseFolderButton"
+                            Grid.Column="2"
+                            Content="📁 PARCOURIR"
+                            Background="#00d9ff"
+                            Foreground="Black"
+                            FontWeight="Bold"
+                            Padding="15,8"
+                            BorderThickness="0"
+                            Margin="10,0,0,0"
+                            Click="BrowseFolderButton_Click"/>
+                </Grid>
+
+                <!-- Statistiques -->
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🎮 " FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TotalGamesText" Text="0 jeux détectés" Foreground="#00ff88" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="20,0,0,0">
+                        <TextBlock Text="▶️ " FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="RunningGamesText" Text="0 en cours" Foreground="#ffbe0b" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Button x:Name="RefreshButton"
+                            Grid.Column="2"
+                            Content="🔄 SCANNER"
+                            Background="#252540"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Padding="12,6"
+                            BorderBrush="#00d9ff"
+                            BorderThickness="1"
+                            Click="RefreshButton_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Liste des jeux -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="GamesListPanel">
+                <!-- Les jeux seront ajoutés dynamiquement ici -->
+                <TextBlock x:Name="EmptyStateText" 
+                          Text="Aucun jeu détecté. Sélectionnez votre dossier Games ci-dessus."
+                          Foreground="#888"
+                          FontSize="14"
+                          TextAlignment="Center"
+                          Margin="0,50,0,0"
+                          Visibility="Visible"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

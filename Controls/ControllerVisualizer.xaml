@@ -1,0 +1,321 @@
+<UserControl x:Class="GamePadControllerPro.Controls.ControllerVisualizer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800"
+             Background="Transparent">
+    
+    <Grid>
+        <!-- Xbox Series X Controller -->
+        <Canvas x:Name="XboxSeriesCanvas" Width="800" Height="600" Visibility="Visible">
+            
+            <!-- BODY PRINCIPAL - TURTLE BEACH REACT-R (forme simple et réaliste) -->
+            <!-- Corps central rectangulaire arrondi -->
+            <Rectangle Canvas.Left="220" Canvas.Top="100" Width="180" Height="180"
+                       RadiusX="30" RadiusY="30" Fill="#2a2a2a" Stroke="#1a1a1a" StrokeThickness="3">
+                <Rectangle.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="25" ShadowDepth="8" Opacity="0.7"/>
+                </Rectangle.Effect>
+            </Rectangle>
+            
+            <!-- Handle GAUCHE (poignée arrondie descendante) -->
+            <Path Fill="#2a2a2a" Stroke="#1a1a1a" StrokeThickness="3">
+                <Path.Data>
+                    M 220,200
+                    L 220,280
+                    Q 220,320 200,350
+                    Q 180,380 170,400
+                    Q 165,410 175,415
+                    Q 190,420 210,410
+                    Q 230,400 240,370
+                    L 250,320
+                    L 250,200
+                    Z
+                </Path.Data>
+                <Path.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="20" ShadowDepth="6" Opacity="0.6"/>
+                </Path.Effect>
+            </Path>
+            
+            <!-- Handle DROITE (poignée arrondie symétrique) -->
+            <Path Fill="#2a2a2a" Stroke="#1a1a1a" StrokeThickness="3">
+                <Path.Data>
+                    M 400,200
+                    L 400,280
+                    Q 400,320 420,350
+                    Q 440,380 450,400
+                    Q 455,410 445,415
+                    Q 430,420 410,410
+                    Q 390,400 380,370
+                    L 370,320
+                    L 370,200
+                    Z
+                </Path.Data>
+                <Path.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="20" ShadowDepth="6" Opacity="0.6"/>
+                </Path.Effect>
+            </Path>
+            
+            <!-- Barre supérieure (connexion bumpers) -->
+            <Rectangle Canvas.Left="220" Canvas.Top="85" Width="180" Height="20"
+                       RadiusX="10" RadiusY="10" Fill="#2a2a2a" Stroke="#1a1a1a" StrokeThickness="2"/>
+
+            <!-- D-PAD (gauche, réaliste) -->
+            <Grid Canvas.Left="180" Canvas.Top="200" Width="70" Height="70">
+                <!-- Cercle de base -->
+                <Ellipse Fill="#1a1a1a" Width="70" Height="70" Stroke="#0a0a0a" StrokeThickness="2">
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="#000" BlurRadius="8" ShadowDepth="4" Direction="315" Opacity="0.8"/>
+                    </Ellipse.Effect>
+                </Ellipse>
+                
+                <!-- Croix D-Pad -->
+                <Path Fill="#2a2a2a" Stroke="#00d9ff" StrokeThickness="1.5">
+                    <Path.Data>
+                        M 35,8 L 42,8 L 42,27 L 62,27 L 62,35 L 42,35 L 42,62 L 35,62 L 35,43 L 8,43 L 8,35 L 27,35 L 27,27 L 35,27 Z
+                    </Path.Data>
+                </Path>
+                
+                <!-- Indicateurs pressés -->
+                <Ellipse x:Name="DPadUp" Width="14" Height="14" Fill="#00d9ff" Opacity="0.2" Canvas.Left="28" Canvas.Top="2"/>
+                <Ellipse x:Name="DPadDown" Width="14" Height="14" Fill="#00d9ff" Opacity="0.2" Canvas.Left="28" Canvas.Top="54"/>
+                <Ellipse x:Name="DPadLeft" Width="14" Height="14" Fill="#00d9ff" Opacity="0.2" Canvas.Left="2" Canvas.Top="28"/>
+                <Ellipse x:Name="DPadRight" Width="14" Height="14" Fill="#00d9ff" Opacity="0.2" Canvas.Left="54" Canvas.Top="28"/>
+            </Grid>
+
+            <!-- LEFT STICK (asymétrique comme Xbox) -->
+            <Grid Canvas.Left="200" Canvas.Top="290">
+                <!-- Base enfoncée -->
+                <Ellipse Width="85" Height="85" Fill="#0a0a0a" Stroke="#1a1a1a" StrokeThickness="3">
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="#000" BlurRadius="12" ShadowDepth="0" Direction="270" Opacity="0.9"/>
+                    </Ellipse.Effect>
+                </Ellipse>
+                <!-- Stick mobile -->
+                <Ellipse x:Name="LeftStickVisual" Width="65" Height="65" Fill="#2a2a2a" Stroke="#00d9ff" StrokeThickness="2.5" Margin="10">
+                    <Ellipse.RenderTransform>
+                        <TranslateTransform x:Name="LeftStickTransform"/>
+                    </Ellipse.RenderTransform>
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="#00d9ff" BlurRadius="18" ShadowDepth="0" Opacity="0.8"/>
+                    </Ellipse.Effect>
+                </Ellipse>
+                <!-- Texture grip -->
+                <Ellipse Width="50" Height="50" Stroke="#00d9ff" StrokeThickness="0.5" Opacity="0.3" Margin="17.5">
+                    <Ellipse.RenderTransform>
+                        <TranslateTransform x:Name="LeftStickGripTransform"/>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+            </Grid>
+
+            <!-- RIGHT STICK (position basse comme Xbox) -->
+            <Grid Canvas.Left="420" Canvas.Top="330">
+                <!-- Base enfoncée -->
+                <Ellipse Width="85" Height="85" Fill="#0a0a0a" Stroke="#1a1a1a" StrokeThickness="3">
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="#000" BlurRadius="12" ShadowDepth="0" Direction="270" Opacity="0.9"/>
+                    </Ellipse.Effect>
+                </Ellipse>
+                <!-- Stick mobile -->
+                <Ellipse x:Name="RightStickVisual" Width="65" Height="65" Fill="#2a2a2a" Stroke="#ffbe0b" StrokeThickness="2.5" Margin="10">
+                    <Ellipse.RenderTransform>
+                        <TranslateTransform x:Name="RightStickTransform"/>
+                    </Ellipse.RenderTransform>
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="#ffbe0b" BlurRadius="18" ShadowDepth="0" Opacity="0.8"/>
+                    </Ellipse.Effect>
+                </Ellipse>
+                <!-- Texture grip -->
+                <Ellipse Width="50" Height="50" Stroke="#ffbe0b" StrokeThickness="0.5" Opacity="0.3" Margin="17.5">
+                    <Ellipse.RenderTransform>
+                        <TranslateTransform x:Name="RightStickGripTransform"/>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+            </Grid>
+
+            <!-- FACE BUTTONS A/B/X/Y (droite) -->
+            <Grid Canvas.Left="500" Canvas.Top="200" Width="80" Height="80">
+                <!-- Background circle -->
+                <Ellipse Fill="#1a1a1a" Width="80" Height="80" Stroke="#0a0a0a" StrokeThickness="2">
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="#000" BlurRadius="8" ShadowDepth="4" Direction="315" Opacity="0.8"/>
+                    </Ellipse.Effect>
+                </Ellipse>
+                
+                <!-- Button A (Bas - Vert) -->
+                <Grid>
+                    <Ellipse x:Name="BtnA_Xbox" Width="22" Height="22" Fill="#00ff88" Margin="29,50,29,8">
+                        <Ellipse.Effect>
+                            <DropShadowEffect x:Name="BtnA_Glow" Color="#00ff88" BlurRadius="25" ShadowDepth="0" Opacity="0"/>
+                        </Ellipse.Effect>
+                    </Ellipse>
+                    <TextBlock Text="A" FontSize="13" FontWeight="ExtraBold" Foreground="#000" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,13"/>
+                </Grid>
+                
+                <!-- Button B (Droite - Rouge) -->
+                <Grid>
+                    <Ellipse x:Name="BtnB_Xbox" Width="22" Height="22" Fill="#ff006e" Margin="50,29,8,29">
+                        <Ellipse.Effect>
+                            <DropShadowEffect x:Name="BtnB_Glow" Color="#ff006e" BlurRadius="25" ShadowDepth="0" Opacity="0"/>
+                        </Ellipse.Effect>
+                    </Ellipse>
+                    <TextBlock Text="B" FontSize="13" FontWeight="ExtraBold" Foreground="#fff" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,13,0"/>
+                </Grid>
+                
+                <!-- Button X (Gauche - Bleu) -->
+                <Grid>
+                    <Ellipse x:Name="BtnX_Xbox" Width="22" Height="22" Fill="#00d9ff" Margin="8,29,50,29">
+                        <Ellipse.Effect>
+                            <DropShadowEffect x:Name="BtnX_Glow" Color="#00d9ff" BlurRadius="25" ShadowDepth="0" Opacity="0"/>
+                        </Ellipse.Effect>
+                    </Ellipse>
+                    <TextBlock Text="X" FontSize="13" FontWeight="ExtraBold" Foreground="#000" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="13,0,0,0"/>
+                </Grid>
+                
+                <!-- Button Y (Haut - Jaune) -->
+                <Grid>
+                    <Ellipse x:Name="BtnY_Xbox" Width="22" Height="22" Fill="#ffbe0b" Margin="29,8,29,50">
+                        <Ellipse.Effect>
+                            <DropShadowEffect x:Name="BtnY_Glow" Color="#ffbe0b" BlurRadius="25" ShadowDepth="0" Opacity="0"/>
+                        </Ellipse.Effect>
+                    </Ellipse>
+                    <TextBlock Text="Y" FontSize="13" FontWeight="ExtraBold" Foreground="#000" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,13,0,0"/>
+                </Grid>
+            </Grid>
+
+            <!-- LB/RB (Bumpers - haut de la manette) -->
+            <Border x:Name="LB_Xbox" Canvas.Left="160" Canvas.Top="90" Width="110" Height="32" Background="#2a2a2a" CornerRadius="16,16,0,0" BorderBrush="#1a1a1a" BorderThickness="2">
+                <Border.Effect>
+                    <DropShadowEffect x:Name="LB_Glow" Color="#00d9ff" BlurRadius="25" ShadowDepth="0" Opacity="0"/>
+                </Border.Effect>
+                <TextBlock Text="LB" FontSize="13" FontWeight="Bold" Foreground="#aaaaaa" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            
+            <Border x:Name="RB_Xbox" Canvas.Left="430" Canvas.Top="90" Width="110" Height="32" Background="#2a2a2a" CornerRadius="16,16,0,0" BorderBrush="#1a1a1a" BorderThickness="2">
+                <Border.Effect>
+                    <DropShadowEffect x:Name="RB_Glow" Color="#ffbe0b" BlurRadius="25" ShadowDepth="0" Opacity="0"/>
+                </Border.Effect>
+                <TextBlock Text="RB" FontSize="13" FontWeight="Bold" Foreground="#aaaaaa" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- LT/RT (Triggers - au dessus) -->
+            <Grid Canvas.Left="175" Canvas.Top="50">
+                <Border Width="80" Height="28" Background="#1a1a1a" CornerRadius="8" BorderBrush="#0a0a0a" BorderThickness="2"/>
+                <ProgressBar x:Name="LT_Xbox" Width="70" Height="6" Margin="5,11,5,11" Foreground="#00d9ff" Background="#0a0a0a" BorderThickness="0" Maximum="100"/>
+                <TextBlock Text="LT" FontSize="10" FontWeight="Bold" Foreground="#00d9ff" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,2,0,0"/>
+            </Grid>
+            
+            <Grid Canvas.Left="445" Canvas.Top="50">
+                <Border Width="80" Height="28" Background="#1a1a1a" CornerRadius="8" BorderBrush="#0a0a0a" BorderThickness="2"/>
+                <ProgressBar x:Name="RT_Xbox" Width="70" Height="6" Margin="5,11,5,11" Foreground="#ffbe0b" Background="#0a0a0a" BorderThickness="0" Maximum="100"/>
+                <TextBlock Text="RT" FontSize="10" FontWeight="Bold" Foreground="#ffbe0b" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,2,0,0"/>
+            </Grid>
+
+            <!-- Center Buttons (View/Menu/Xbox) -->
+            <StackPanel Canvas.Left="280" Canvas.Top="175" Orientation="Horizontal" HorizontalAlignment="Center">
+                <!-- View button (2 petits carrés) -->
+                <Border x:Name="BtnBack_Xbox" Width="22" Height="16" Background="#2a2a2a" CornerRadius="3" BorderBrush="#00d9ff" BorderThickness="1" Margin="5">
+                    <Border.Effect>
+                        <DropShadowEffect x:Name="BtnBack_Glow" Color="#00d9ff" BlurRadius="20" ShadowDepth="0" Opacity="0"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Fill="#00d9ff" Width="6" Height="8" Grid.Column="0" Margin="2"/>
+                        <Rectangle Fill="#00d9ff" Width="6" Height="8" Grid.Column="1" Margin="2"/>
+                    </Grid>
+                </Border>
+                
+                <!-- Xbox button (LED verte) -->
+                <Ellipse x:Name="BtnXbox_Xbox" Width="32" Height="32" Fill="#0a3010" Stroke="#00ff00" StrokeThickness="2.5" Margin="12,0">
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="#00ff00" BlurRadius="25" ShadowDepth="0" Opacity="0.6"/>
+                    </Ellipse.Effect>
+                </Ellipse>
+                
+                <!-- Menu button (3 lignes) -->
+                <Border x:Name="BtnStart_Xbox" Width="22" Height="16" Background="#2a2a2a" CornerRadius="3" BorderBrush="#ffbe0b" BorderThickness="1" Margin="5">
+                    <Border.Effect>
+                        <DropShadowEffect x:Name="BtnStart_Glow" Color="#ffbe0b" BlurRadius="20" ShadowDepth="0" Opacity="0"/>
+                    </Border.Effect>
+                    <StackPanel VerticalAlignment="Center">
+                        <Rectangle Fill="#ffbe0b" Width="14" Height="2" Margin="0,1"/>
+                        <Rectangle Fill="#ffbe0b" Width="14" Height="2" Margin="0,1"/>
+                        <Rectangle Fill="#ffbe0b" Width="14" Height="2" Margin="0,1"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- BOUTONS ARRIÈRE (P1/P2/P3/P4 - caractéristique REACT-R) -->
+            <!-- P1 P2 (gauche arrière) -->
+            <StackPanel Canvas.Left="170" Canvas.Top="340" Orientation="Horizontal">
+                <Border x:Name="BtnP1" Width="20" Height="28" Background="#1a1a1a" CornerRadius="4" BorderBrush="#00d9ff" BorderThickness="1.5" Margin="2">
+                    <Border.Effect>
+                        <DropShadowEffect x:Name="BtnP1_Glow" Color="#00d9ff" BlurRadius="18" ShadowDepth="0" Opacity="0"/>
+                    </Border.Effect>
+                    <TextBlock Text="P1" FontSize="9" FontWeight="Bold" Foreground="#00d9ff" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <Border x:Name="BtnP2" Width="20" Height="28" Background="#1a1a1a" CornerRadius="4" BorderBrush="#00d9ff" BorderThickness="1.5" Margin="2">
+                    <Border.Effect>
+                        <DropShadowEffect x:Name="BtnP2_Glow" Color="#00d9ff" BlurRadius="18" ShadowDepth="0" Opacity="0"/>
+                    </Border.Effect>
+                    <TextBlock Text="P2" FontSize="9" FontWeight="Bold" Foreground="#00d9ff" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </StackPanel>
+            
+            <!-- P3 P4 (droite arrière) -->
+            <StackPanel Canvas.Left="555" Canvas.Top="340" Orientation="Horizontal">
+                <Border x:Name="BtnP3" Width="20" Height="28" Background="#1a1a1a" CornerRadius="4" BorderBrush="#ffbe0b" BorderThickness="1.5" Margin="2">
+                    <Border.Effect>
+                        <DropShadowEffect x:Name="BtnP3_Glow" Color="#ffbe0b" BlurRadius="18" ShadowDepth="0" Opacity="0"/>
+                    </Border.Effect>
+                    <TextBlock Text="P3" FontSize="9" FontWeight="Bold" Foreground="#ffbe0b" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <Border x:Name="BtnP4" Width="20" Height="28" Background="#1a1a1a" CornerRadius="4" BorderBrush="#ffbe0b" BorderThickness="1.5" Margin="2">
+                    <Border.Effect>
+                        <DropShadowEffect x:Name="BtnP4_Glow" Color="#ffbe0b" BlurRadius="18" ShadowDepth="0" Opacity="0"/>
+                    </Border.Effect>
+                    <TextBlock Text="P4" FontSize="9" FontWeight="Bold" Foreground="#ffbe0b" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </StackPanel>
+
+            <!-- Controller Info -->
+            <Border Canvas.Left="200" Canvas.Top="480" Background="#0a0a14" CornerRadius="10" Padding="20,12" BorderBrush="#9d4edd" BorderThickness="2">
+                <Border.Effect>
+                    <DropShadowEffect Color="#9d4edd" BlurRadius="20" ShadowDepth="0" Opacity="0.4"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock x:Name="ControllerName" Text="Turtle Beach REACT-R Controller" FontSize="15" FontWeight="Bold" Foreground="#9d4edd" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="ControllerManufacturer" Text="Turtle Beach" FontSize="11" Foreground="#aaaaaa" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+        </Canvas>
+
+        <!-- PlayStation 5 DualSense (sera ajouté après) -->
+        <Canvas x:Name="PS5Canvas" Width="800" Height="600" Visibility="Collapsed">
+            <TextBlock Text="PlayStation 5 DualSense (Coming Soon)" FontSize="24" Foreground="White" Canvas.Left="200" Canvas.Top="280"/>
+        </Canvas>
+
+        <!-- Selector de manette -->
+        <Border VerticalAlignment="Top" HorizontalAlignment="Right" Background="#1a1a2e" CornerRadius="8" Padding="10" Margin="10">
+            <StackPanel>
+                <TextBlock Text="🎮 SELECT CONTROLLER" FontSize="12" FontWeight="Bold" Foreground="#00d9ff" Margin="0,0,0,8"/>
+                <ComboBox x:Name="ControllerSelector" Width="180" SelectionChanged="ControllerSelector_SelectionChanged">
+                    <ComboBoxItem Content="Xbox 360" Tag="Xbox360"/>
+                    <ComboBoxItem Content="Xbox One" Tag="XboxOne"/>
+                    <ComboBoxItem Content="Xbox Series X|S" Tag="XboxSeriesX" IsSelected="True"/>
+                    <ComboBoxItem Content="Xbox Elite" Tag="XboxElite"/>
+                    <ComboBoxItem Content="Xbox Elite Series 2" Tag="XboxElite2"/>
+                    <ComboBoxItem Content="PS3 DualShock 3" Tag="PS3_DualShock3"/>
+                    <ComboBoxItem Content="PS4 DualShock 4" Tag="PS4_DualShock4"/>
+                    <ComboBoxItem Content="PS5 DualSense" Tag="PS5_DualSense"/>
+                    <ComboBoxItem Content="PS5 DualSense Edge" Tag="PS5_DualSenseEdge"/>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

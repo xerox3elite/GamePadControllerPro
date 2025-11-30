@@ -1,0 +1,11 @@
+// Logs folder - automatically generated
+// Files are rotated when they exceed the size limit defined in appsettings.json
+// 
+// Log levels: Trace, Debug, Information, Warning, Error, Critical
+//
+// Example logs:
+// - GamePadController_2025-11-12.log
+// - GamePadController_2025-11-11.log
+// - GamePadController_2025-11-10.log
+//
+// Old logs are automatically deleted based on MaxLogFiles setting
